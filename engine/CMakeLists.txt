@@ -3,6 +3,7 @@ add_library(Engine STATIC
     src/Console.cpp
     src/Runtime.cpp
     src/EntryPoint.cpp
+    src/Scene.cpp
 )
 
 add_library(Engine::Engine ALIAS Engine)

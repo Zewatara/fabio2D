@@ -1,18 +1,13 @@
 #pragma once
 
 #include "Console.h"
+#include "Runtime.h"
 
 namespace Engine
 {
-	class Engine final
-	{
+    extern Runtime* runtimeInstance;
+    extern Console* runtimeConsole;
 
-	public:
-		Engine();
-		~Engine();
-
-	private:
-		Console console;
-
-	};
+    Runtime& GetRuntime();
+    Console& GetConsole();
 }

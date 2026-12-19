@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Console.h"
+#include "Scene.h"
+#include "Types/Object.h"
 
 #include <string>
 #include <memory>
@@ -12,6 +14,7 @@ namespace Engine
         std::string title = "fabio2D";
         short width = 800;
         short height = 600;
+        Object* (*gameManager)() = nullptr;
     };
 
     class Runtime final
@@ -28,9 +31,12 @@ namespace Engine
         std::unique_ptr<Impl> impl;
         bool quitRequested = false;
 
-    private:
-        friend class Game;
+        Console& GetConsole() {return runtimeConsole;}
 
+    private:
         Console runtimeConsole;
+        Scene runtimeScene;
+
+        Object* gameManager = nullptr;
     };
 }

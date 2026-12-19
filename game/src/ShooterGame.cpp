@@ -1,9 +1,17 @@
 #include "Game.h"
+#include "Types/Object.h"
+
+#include "GameManager.h"
 
 #include <memory>
 
 namespace
 {
+    Object* CreateGameManager()
+    {
+        return new GameManager();
+    }
+
     class ShooterGame : public Engine::Game
     {
     public:
@@ -13,6 +21,7 @@ namespace
             config.title = "Xenon 2000";
             config.width = 800;
             config.height = 600;
+            config.gameManager = CreateGameManager;
             return config;
         }
     };

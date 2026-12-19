@@ -1,11 +1,10 @@
 #include "Engine.h"
-#include "Console.h"
 
 namespace Engine
 {
-		Engine::Engine()
-		{
-		}
+    Runtime* runtimeInstance = nullptr;
+    Console* runtimeConsole = nullptr;
 
-		Engine::~Engine(){}
+    Runtime& GetRuntime() { return *runtimeInstance; }
+    Console& GetConsole(){ return *runtimeConsole; }
 }

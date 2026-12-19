@@ -1,4 +1,5 @@
 #include "Runtime.h"
+#include "Types/Object.h"
 
 #include <SDL3/SDL.h>
 #include <stdexcept>
@@ -23,6 +24,9 @@ namespace Engine
             SDL_Quit();
             throw std::runtime_error(SDL_GetError());
         }
+
+        gameManager = config.gameManager();
+        gameManager->OnCreate();
 
         runtimeConsole.System("Runtime started...");
     }
