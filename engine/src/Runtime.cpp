@@ -6,25 +6,9 @@
 
 namespace Engine
 {
-	struct Runtime::Impl
-	{
-		SDL_Window* window = nullptr;
-	};
 
-    Runtime::Runtime(const EngineConfig& config) : impl{ std::make_unique<Impl>() }
+    Runtime::Runtime(const EngineConfig& config) : window(config.title, config.width, config.height)
     {
-        if (!SDL_Init(SDL_INIT_VIDEO))
-        {
-            throw std::runtime_error(SDL_GetError());
-        }
-
-        impl->window = SDL_CreateWindow(config.title.c_str(), config.width, config.height, 0);
-        if (!impl->window)
-        {
-            SDL_Quit();
-            throw std::runtime_error(SDL_GetError());
-        }
-
         gameManager = config.gameManager();
         gameManager->OnCreate();
 
@@ -35,8 +19,8 @@ namespace Engine
     {
         runtimeConsole.System("Runtime stopping...");
 
-        SDL_DestroyWindow(impl->window);
-        SDL_Quit();
+        //SDL_DestroyWindow(impl->window);
+        //SDL_Quit();
     }
 
     int Runtime::Run()
@@ -45,13 +29,9 @@ namespace Engine
 
         while (!quitRequested)
         {
-            SDL_Event event;
-            while (SDL_PollEvent(&event))
+            if (!window.PollEvents())
             {
-                if (event.type == SDL_EVENT_QUIT)
-                {
-                    quit();
-                }
+                quit();
             }
 
             SDL_Delay(1); //Please don't hammer my cpu cores!!!

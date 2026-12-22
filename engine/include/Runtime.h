@@ -2,6 +2,7 @@
 
 #include "Console.h"
 #include "Scene.h"
+#include "Window.h"
 #include "Types/Object.h"
 
 #include <string>
@@ -27,16 +28,15 @@ namespace Engine
         int Run();
         void quit() { quitRequested = true; }
 
-        struct Impl;
-        std::unique_ptr<Impl> impl;
-        bool quitRequested = false;
-
         Console& GetConsole() {return runtimeConsole;}
 
     private:
         Console runtimeConsole;
+        Window window;
         Scene runtimeScene;
 
         Object* gameManager = nullptr;
+        
+        bool quitRequested = false;
     };
 }
