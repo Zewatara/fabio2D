@@ -36,7 +36,7 @@ namespace Engine
     private:
         Console runtimeConsole;
         Scene runtimeScene;
-
-        Object* gameManager = nullptr;
+        
+        Object* (*gameManagerFactory)() = nullptr;
     };
 }

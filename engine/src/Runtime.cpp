@@ -24,11 +24,10 @@ namespace Engine
             SDL_Quit();
             throw std::runtime_error(SDL_GetError());
         }
-
-        gameManager = config.gameManager();
-        gameManager->OnCreate();
-
+        
         runtimeConsole.System("Runtime started...");
+        
+        gameManagerFactory = config.gameManager;
     }
 
 	Runtime::~Runtime()
@@ -43,6 +42,8 @@ namespace Engine
     {
         runtimeConsole.System("Runtime loop starting...");
 
+        runtimeScene.MakeObject(gameManagerFactory);
+        
         while (!quitRequested)
         {
             SDL_Event event;

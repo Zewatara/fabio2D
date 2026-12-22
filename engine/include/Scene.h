@@ -11,5 +11,8 @@ namespace Engine
 
 		template<typename Object>
 		void MakeObject();
+        
+        //Creating via pointer from game.
+        void MakeObject(Object* (*functionPointer)());
 	};
 }

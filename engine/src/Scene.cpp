@@ -18,4 +18,10 @@ namespace Engine
 	{
 		std::cout << "trying to make\n";
 	}
+
+    void Scene::MakeObject(Object* (*functionPointer)())
+    {
+        Object* object = functionPointer();
+        object->OnCreate();
+    }
 }

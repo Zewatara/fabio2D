@@ -7,7 +7,7 @@
 
 namespace
 {
-    Object* CreateGameManager()
+    Object* GameManagerFactory()
     {
         return new GameManager();
     }
@@ -21,7 +21,7 @@ namespace
             config.title = "Xenon 2000";
             config.width = 800;
             config.height = 600;
-            config.gameManager = CreateGameManager;
+            config.gameManager = GameManagerFactory;
             return config;
         }
     };

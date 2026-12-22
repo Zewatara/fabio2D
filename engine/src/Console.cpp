@@ -30,7 +30,7 @@ namespace Engine
 	}
 
 	/*
-	* If you are looking for the Log() method, it was moved into ConsoleTemplates.h
-	* because the compiler needs the implementation to know how to turn the template into a function :c
-	*/
+	 *  If you are looking for the Log() method, it was moved into ConsoleTemplates.h
+	 *  because the compiler needs the implementation to know how to turn the template into a function :c
+	 */
 }

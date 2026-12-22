@@ -2,8 +2,5 @@
 
 namespace Engine
 {
-   GameContext::GameContext(Runtime& runTime) : runtime{ rt }
-   {
 
-   }
 }
