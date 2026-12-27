@@ -7,9 +7,9 @@
 
 namespace
 {
-    Object* GameManagerFactory()
+    std::unique_ptr<Object> GameManagerFactory()
     {
-        return new GameManager();
+        return std::make_unique<GameManager>();
     }
 
     class ShooterGame : public Engine::Game

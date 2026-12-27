@@ -1,4 +1,9 @@
+#pragma once
+
 #include "Types/Object.h"
+
+#include <memory>
+#include <vector>
 
 namespace Engine
 {
@@ -13,6 +18,11 @@ namespace Engine
 		void MakeObject();
         
         //Creating via pointer from game.
-        void MakeObject(Object* (*functionPointer)());
+        void MakeObject(std::unique_ptr<Object> (*functionPointer)());
+        
+    private:
+        std::vector<std::unique_ptr<Object>> sceneObjects;
 	};
 }
+
+#include "Templates/SceneTemplates.h"

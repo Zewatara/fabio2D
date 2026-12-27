@@ -14,7 +14,7 @@ namespace Engine
         std::string title = "fabio2D";
         short width = 800;
         short height = 600;
-        Object* (*gameManager)() = nullptr;
+        std::unique_ptr<Object> (*gameManager)() = nullptr;
     };
 
     class Runtime final
@@ -32,11 +32,12 @@ namespace Engine
         bool quitRequested = false;
 
         Console& GetConsole() {return runtimeConsole;}
+        Scene& GetScene() {return runtimeScene;}
 
     private:
         Console runtimeConsole;
         Scene runtimeScene;
         
-        Object* (*gameManagerFactory)() = nullptr;
+        std::unique_ptr<Object> (*gameManagerFactory)() = nullptr;
     };
 }

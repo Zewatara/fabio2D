@@ -14,6 +14,7 @@ int main()
 
         Engine::runtimeInstance = &runtime;
         Engine::runtimeConsole = &runtime.GetConsole();
+        Engine::runtimeScene = &runtime.GetScene();
 
         return runtime.Run();
     }

@@ -13,15 +13,11 @@ namespace Engine
 
 	}
 
-	template<typename Object>
-	void Scene::MakeObject()
-	{
-		std::cout << "trying to make\n";
-	}
-
-    void Scene::MakeObject(Object* (*functionPointer)())
+    //via factory from game
+    void Scene::MakeObject(std::unique_ptr<Object> (*functionPointer)())
     {
-        Object* object = functionPointer();
+        std::unique_ptr<Object> object = functionPointer();
         object->OnCreate();
+        sceneObjects.push_back(std::move(object));
     }
 }
