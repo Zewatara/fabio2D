@@ -1,12 +1,11 @@
 #pragma once
 
+#include <memory>
 #include <string>
-
-struct SDL_Window; //forward declaration evita incluir sdl no header, provavelmente vai mudar para pimpl, é so temporario
 
 namespace Engine
 {
-    class Window final
+    class Window final // final = last one of the hierarchy, nothing can derive from window
     {
         public:
         Window(const std::string & title, short width, short height);
@@ -17,8 +16,10 @@ namespace Engine
         
         bool PollEvents();
         
-        SDL_Window* GetHandle() const { return windowHandle; }
         private:
-        SDL_Window* windowHandle;
+        
+        struct impl;
+        std::unique_ptr<impl> pimpl;
     };
+    
 }

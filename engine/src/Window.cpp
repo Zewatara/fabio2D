@@ -5,41 +5,60 @@
 
 namespace Engine
 {
-    Window::Window(const std::string & title, short width, short height)
+    struct Window::impl
     {
-        if (!SDL_Init(SDL_INIT_VIDEO))
-        {
-            throw std::runtime_error(SDL_GetError());
-        }
+        SDL_Window* windowHandle = nullptr;
         
-        //dps vai ser adicionado redimensinar e full screen, dps é ativado desativado desativado por cada jogo
-        windowHandle = SDL_CreateWindow(title.c_str(), width, height,0); 
-        if (!windowHandle)
+        impl(const std::string& title, short width, short height)
         {
-            const std::string error = SDL_GetError();
-            SDL_Quit();
-            throw std::runtime_error(error);
-        }
-    }
-    
-    Window::~Window()
-    {
-        SDL_DestroyWindow(windowHandle);
-        SDL_Quit(); 
-    }
-    
-    bool Window::PollEvents()
-    {
-        bool keepRunning = true;
-        
-        SDL_Event event;
-        while (SDL_PollEvent(&event))
-        {
-            if (event.type == SDL_EVENT_QUIT)
+            if (!SDL_Init(SDL_INIT_VIDEO))
             {
-                keepRunning = false;
+                throw std::runtime_error(SDL_GetError());
+            }
+            
+            windowHandle = SDL_CreateWindow(title.c_str(), width, height,0);
+            if (!windowHandle)
+            {
+                const std::string error = SDL_GetError();
+                SDL_Quit();
+                throw std::runtime_error(error);
             }
         }
-        return keepRunning;
+        
+        ~impl()
+        {
+            SDL_DestroyWindow(windowHandle);
+            SDL_Quit();
+        }
+        
+        impl(const impl&) = delete;
+        impl operator=(const impl&) = delete;
+        
+        bool PollEvents()
+        {
+            bool keepRunning = true;
+            
+            SDL_Event event;
+            while (SDL_PollEvent(&event))
+            {
+                if (event.type == SDL_EVENT_QUIT)
+                {
+                    keepRunning = false;
+                }
+            }
+            return keepRunning;
+        }
+    };
+   
+    Window::Window(const std::string& title, short width, short height)
+        : pimpl(std::make_unique<impl>(title, width, height))
+    {
+    }
+    
+    Window::~Window() = default;
+
+    bool Window::PollEvents()
+    {
+        return pimpl->PollEvents();
     }
 }
